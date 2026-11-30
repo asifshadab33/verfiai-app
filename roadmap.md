@@ -2,8 +2,9 @@
 
 ## Nov 30 dashboard sidebar & second-account community verification
 
-- [ ] Finish dashboard pages (facts, tools, account sidebar) so signed-in users can navigate and manage their own data from one shared account sidebar.
-- [ ] Sign up a second account, post a test comment, and confirm it shows in the community feed with email confirmation.
+- [x] Finish dashboard pages (facts, tools, account sidebar): shared desktop sidebar/mobile links; browser verified fact create/edit/reload/delete, tool save/reload/unsave, and two-account private-data isolation. Full suite 396 passed, ten skipped; automatic build OK; no publishing.
+- [x] Create a second temporary confirmed account and post a test comment: persisted after reload, visible to the first account, feed count updated; non-author controls absent. Temporary discussion/comment removed afterward. These accounts were preconfirmed by the test helper, not confirmed through an inbox link.
+- [ ] Verify actual signup email delivery and confirmation-link completion: waiting for an owner-controlled recipient address; email domain is active. No real inbox signup attempted.
 
 ## Nov 26 signed-in workspace
 
