@@ -1,5 +1,10 @@
 # Verfiai roadmap
 
+## Nov 30 dashboard sidebar & second-account community verification
+
+- [ ] Finish dashboard pages (facts, tools, account sidebar) so signed-in users can navigate and manage their own data from one shared account sidebar.
+- [ ] Sign up a second account, post a test comment, and confirm it shows in the community feed with email confirmation.
+
 ## Nov 26 signed-in workspace
 
 - [x] Nov 27 build recovery: remove missing adapter imports using existing Zod validators, scope pagination navigation, and correct citation shortcut to /app?tab=citation. Automatic build OK; signed-in page loading and citation navigation verified.

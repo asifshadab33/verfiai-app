@@ -1,8 +1,8 @@
 import { createFileRoute, Link, useNavigate } from "@tanstack/react-router";
 import { queryOptions, useQueryClient, useSuspenseQuery } from "@tanstack/react-query";
-import { BadgeCheck, CreditCard, FileText, LogOut, RefreshCw, ShieldCheck } from "lucide-react";
+import { BadgeCheck, CreditCard, LogOut, RefreshCw, ShieldCheck } from "lucide-react";
 import { Button } from "@/components/ui/button";
-import { ContentPage } from "@/components/verifai/ContentPage";
+import { WorkspacePage } from "@/components/account/WorkspacePage";
 import { getAccountStatus } from "@/lib/account-status.functions";
 import { supabase } from "@/integrations/supabase/client";
 
@@ -25,11 +25,11 @@ export const Route = createFileRoute("/_authenticated/dashboard")({
     { name: "robots", content: "noindex,nofollow" },
   ] }),
   component: Dashboard,
-  errorComponent: ({ reset }) => <ContentPage title="My account" intro="Account details are unavailable right now.">
+  errorComponent: ({ reset }) => <WorkspacePage title="My account" intro="Account details are unavailable right now.">
     <p role="alert">We couldn’t check your account. No subscription or role status is shown.</p>
     <Button className="mt-5" onClick={reset}><RefreshCw />Try again</Button>
-  </ContentPage>,
-  pendingComponent: () => <ContentPage title="My account" intro=""><p role="status">Loading your account…</p></ContentPage>,
+  </WorkspacePage>,
+  pendingComponent: () => <WorkspacePage title="My account" intro=""><p role="status">Loading your account…</p></WorkspacePage>,
 });
 
 function Dashboard() {
@@ -44,7 +44,7 @@ function Dashboard() {
     await supabase.auth.signOut();
     await navigate({ to: "/auth", replace: true });
   }
-  return <ContentPage title="My account" intro="Your membership and account access.">
+  return <WorkspacePage title="My account" intro="Your membership and account access.">
     <div className="flex flex-wrap items-center justify-between gap-4 border-b border-border pb-6">
       <div className="min-w-0"><p className="text-sm text-muted-foreground">Signed in as</p><p className="mt-1 break-all font-semibold">{accountOwner.email ?? "Account owner"}</p></div>
       <div className="flex gap-2">
@@ -67,9 +67,5 @@ function Dashboard() {
         {roles.length ? <ul className="mt-4 flex flex-wrap gap-2">{roles.map(role => <li key={role} className="rounded-md bg-secondary px-3 py-2 font-semibold capitalize">{role}</li>)}</ul> : <p className="mt-4 text-muted-foreground">No assigned roles</p>}
       </section>
     </div>
-    <nav aria-label="Account navigation" className="flex flex-wrap gap-3 border-t border-border pt-6">
-      <Button asChild variant="outline"><Link to="/reports"><FileText />My reports</Link></Button>
-      <Button asChild variant="outline"><Link to="/account/usage"><CreditCard />Credits and usage</Link></Button>
-    </nav>
-  </ContentPage>;
+  </WorkspacePage>;
 }
