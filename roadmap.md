@@ -4,8 +4,8 @@
 
 - [x] Query live Wikidata factual records from facts and tools pages, retaining private saved notes; browser verified Earth lookup on both pages.
 - [x] Add owner-only saved-fact version history with edit/delete controls; browser create/edit/history/reload/delete and isolated PostgreSQL owner/nonowner/immutable/cascade regression pass.
-- [ ] Run tests, signed-in browser checks, refreshed security scan; publish dashboard/community.
-- [ ] Check live feed; prior temporary discussion/comment was deleted during QA, so publishing cannot recreate it. No user comment fabricated.
+- [x] Full suite 399 passed, 11 environment-dependent skips; isolated fact-history integration passed separately; signed-in desktop/mobile checks and automatic build OK. Fresh basic security scan clean; deep scan remains Nov 28. Publication requested Dec 1 for verfiai.app.
+- [ ] Confirm deployed signed-in feed after deployment finishes. Prior temporary discussion/comment was deleted during QA, so publishing cannot recreate it; requires a new real post/comment. No user content fabricated.
 
 
 ## Nov 30 dashboard sidebar & second-account community verification
