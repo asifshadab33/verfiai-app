@@ -1,5 +1,13 @@
 # Verfiai roadmap
 
+## Dec 1 dashboard evidence and publication
+
+- [x] Query live Wikidata factual records from facts and tools pages, retaining private saved notes; browser verified Earth lookup on both pages.
+- [x] Add owner-only saved-fact version history with edit/delete controls; browser create/edit/history/reload/delete and isolated PostgreSQL owner/nonowner/immutable/cascade regression pass.
+- [ ] Run tests, signed-in browser checks, refreshed security scan; publish dashboard/community.
+- [ ] Check live feed; prior temporary discussion/comment was deleted during QA, so publishing cannot recreate it. No user comment fabricated.
+
+
 ## Nov 30 dashboard sidebar & second-account community verification
 
 - [x] Finish dashboard pages (facts, tools, account sidebar): shared desktop sidebar/mobile links; browser verified fact create/edit/reload/delete, tool save/reload/unsave, and two-account private-data isolation. Full suite 396 passed, ten skipped; automatic build OK; no publishing.

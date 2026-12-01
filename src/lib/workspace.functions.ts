@@ -8,7 +8,7 @@ function privateResponse() { setResponseHeader('Cache-Control', 'private, no-sto
 function check(error: unknown) { if (error) throw new Error('We couldn’t save or load this item. Please try again.'); }
 export const getMemberFacts = createServerFn({ method: 'GET' }).middleware([requireSupabaseAuth]).handler(async ({ context }) => {
   privateResponse();
-  const { data, error } = await context.supabase.from('member_facts').select('id, claim, notes, source_url, created_at').eq('user_id', context.userId).order('created_at', { ascending: false });
+  const { data, error } = await context.supabase.from('member_facts').select('id, claim, notes, source_url, created_at').eq('user_id', context.userId).order('created_at', { ascending: false }).limit(500);
   check(error); return data ?? [];
 });
 export const saveMemberFact = createServerFn({ method: 'POST' }).middleware([requireSupabaseAuth]).inputValidator(factSchema.extend({ id: z.string().uuid().optional() })).handler(async ({ context, data }) => {
@@ -53,4 +53,10 @@ export const saveCommunityComment = createServerFn({ method: 'POST' }).middlewar
 });
 export const deleteCommunityComment = createServerFn({ method: 'POST' }).middleware([requireSupabaseAuth]).inputValidator(idSchema).handler(async ({ context, data }) => {
   privateResponse(); const result = await context.supabase.from('community_comments').delete().eq('id', data.id).eq('user_id', context.userId).select('id').single(); check(result.error); return { ok: true };
+});
+
+export const getMemberFactHistory = createServerFn({ method: 'GET' }).middleware([requireSupabaseAuth]).inputValidator(idSchema).handler(async ({ context, data }) => {
+ privateResponse();
+ const result = await context.supabase.from('member_fact_versions').select('id, claim, notes, source_url, created_at').eq('fact_id', data.id).eq('user_id', context.userId).order('created_at', { ascending: false }).order('id').limit(100);
+ check(result.error); return result.data ?? [];
 });

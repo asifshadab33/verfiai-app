@@ -21,3 +21,5 @@
 - Extended Reports use three synthesis passes with a deterministic citation-marker guard and a server-built search audit log, because model-written audit trails cannot be trusted.
 - Report and dossier synthesis validates the chapter schema inside the model cascade so malformed provider output advances to the next configured engine.
 - Private media lives in the `report-media` bucket under `<userId>/` and is served only via 15-minute signed URLs from `media.functions.ts`, because permanent links would leak attachments.
+
+- Saved-fact revisions are immutable trigger snapshots, owner-readable and cascade-deleted with the fact; Wikidata searches are explicit browser requests with bounded session caching, not claim verdicts.

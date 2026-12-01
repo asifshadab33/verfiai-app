@@ -155,6 +155,13 @@
       "when": 1795753897050,
       "tag": "0021_community_requires_verified_email",
       "breakpoints": true
+    },
+    {
+      "idx": 22,
+      "version": "7",
+      "when": 1796126815790,
+      "tag": "0022_member_fact_versions",
+      "breakpoints": true
     }
   ]
 }

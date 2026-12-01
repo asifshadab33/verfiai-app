@@ -23,6 +23,7 @@ export type Database = {
           post_id: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           author_name?: string
           body: string
@@ -59,6 +60,7 @@ export type Database = {
           title: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           author_name?: string
           body: string
@@ -87,6 +89,7 @@ export type Database = {
           id: string
           interests: string[]
         }
+        ComputedFields: never
         Insert: {
           consent_version?: string
           created_at?: string
@@ -109,6 +112,7 @@ export type Database = {
           fingerprint: string
           window_start: string
         }
+        ComputedFields: never
         Insert: {
           attempts?: number
           fingerprint: string
@@ -132,6 +136,7 @@ export type Database = {
           period_start: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           delta: number
@@ -163,6 +168,7 @@ export type Database = {
           updated_at: string
           user_allowlist: string[]
         }
+        ComputedFields: never
         Insert: {
           admin_only?: boolean
           enabled?: boolean
@@ -186,6 +192,7 @@ export type Database = {
           created_at: string
           fingerprint: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           fingerprint: string
@@ -229,6 +236,7 @@ export type Database = {
           updated_at: string
           verified_at: string | null
         }
+        ComputedFields: never
         Insert: {
           access_level?: string
           category?: string
@@ -295,6 +303,45 @@ export type Database = {
         }
         Relationships: []
       }
+      member_fact_versions: {
+        Row: {
+          claim: string
+          created_at: string
+          fact_id: string
+          id: string
+          notes: string
+          source_url: string
+          user_id: string
+        }
+        ComputedFields: never
+        Insert: {
+          claim: string
+          created_at?: string
+          fact_id: string
+          id?: string
+          notes: string
+          source_url: string
+          user_id: string
+        }
+        Update: {
+          claim?: string
+          created_at?: string
+          fact_id?: string
+          id?: string
+          notes?: string
+          source_url?: string
+          user_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "member_fact_versions_fact_id_fkey"
+            columns: ["fact_id"]
+            isOneToOne: false
+            referencedRelation: "member_facts"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       member_facts: {
         Row: {
           claim: string
@@ -304,6 +351,7 @@ export type Database = {
           source_url: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           claim: string
           created_at?: string
@@ -328,6 +376,7 @@ export type Database = {
           tool_key: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           tool_key: string
@@ -348,6 +397,7 @@ export type Database = {
           id: string
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           avatar_url?: string | null
           created_at?: string
@@ -367,19 +417,20 @@ export type Database = {
       progress_events: {
         Row: {
           created_at: string
-          event: Json
+          event: NonNullable<Json>
           id: number
           run_id: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
-          event: Json
+          event: NonNullable<Json>
           id?: never
           run_id: string
         }
         Update: {
           created_at?: string
-          event?: Json
+          event?: NonNullable<Json>
           id?: never
           run_id?: string
         }
@@ -387,7 +438,7 @@ export type Database = {
       }
       reports: {
         Row: {
-          content: Json
+          content: NonNullable<Json>
           created_at: string
           id: string
           question: string
@@ -395,8 +446,9 @@ export type Database = {
           title: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
-          content: Json
+          content: NonNullable<Json>
           created_at?: string
           id?: string
           question: string
@@ -405,7 +457,7 @@ export type Database = {
           user_id: string
         }
         Update: {
-          content?: Json
+          content?: NonNullable<Json>
           created_at?: string
           id?: string
           question?: string
@@ -420,19 +472,20 @@ export type Database = {
           created_at: string
           key: string
           kind: string
-          payload: Json
+          payload: NonNullable<Json>
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           key: string
           kind: string
-          payload: Json
+          payload: NonNullable<Json>
         }
         Update: {
           created_at?: string
           key?: string
           kind?: string
-          payload?: Json
+          payload?: NonNullable<Json>
         }
         Relationships: []
       }
@@ -447,6 +500,7 @@ export type Database = {
           subscription_id: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           downloaded_at?: string
           file_version: string
@@ -494,6 +548,7 @@ export type Database = {
           status: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           id?: string
@@ -533,6 +588,7 @@ export type Database = {
           title: string
           url: string
         }
+        ComputedFields: never
         Insert: {
           id?: string
           licence_name?: string
@@ -579,6 +635,7 @@ export type Database = {
           updated_at: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           cancel_at_period_end?: boolean
           created_at?: string
@@ -618,6 +675,7 @@ export type Database = {
           kind: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           id?: string
@@ -654,6 +712,7 @@ export type Database = {
           success: boolean
           user_id: string | null
         }
+        ComputedFields: never
         Insert: {
           actual_cost_usd?: number | null
           created_at?: string
@@ -704,6 +763,7 @@ export type Database = {
           role: Database["public"]["Enums"]["app_role"]
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           id?: string
           role: Database["public"]["Enums"]["app_role"]
@@ -727,6 +787,7 @@ export type Database = {
           user_id: string | null
           verdict: string | null
         }
+        ComputedFields: never
         Insert: {
           claim: string
           created_at?: string
@@ -753,17 +814,18 @@ export type Database = {
         Row: {
           claim_hash: string
           created_at: string
-          result: Json
+          result: NonNullable<Json>
         }
+        ComputedFields: never
         Insert: {
           claim_hash: string
           created_at?: string
-          result: Json
+          result: NonNullable<Json>
         }
         Update: {
           claim_hash?: string
           created_at?: string
-          result?: Json
+          result?: NonNullable<Json>
         }
         Relationships: []
       }
@@ -773,6 +835,7 @@ export type Database = {
           subject_hash: string
           window_start: string
         }
+        ComputedFields: never
         Insert: {
           attempts?: number
           subject_hash: string
@@ -843,7 +906,10 @@ export type Database = {
         Args: { p_email: string; p_fingerprint: string; p_interest?: string }
         Returns: undefined
       }
-      member_email_is_verified: { Args: never; Returns: boolean }
+      member_email_is_verified: {
+        Args: Record<PropertyKey, never>
+        Returns: boolean
+      }
       reserve_verification_request: {
         Args: { p_authenticated: boolean; p_subject_hash: string }
         Returns: {
